@@ -1,0 +1,75 @@
+{
+	"name": "@ilijazm/n8n-nodes-nextcloud-calendar",
+	"version": "0.1.1",
+	"description": "n8n community node for Nextcloud Calendar (CalDAV) with correct recurrence expansion and working invitations.",
+	"license": "MIT",
+	"publishConfig": {
+		"access": "public"
+	},
+	"homepage": "",
+	"keywords": [
+		"n8n-community-node-package",
+		"nextcloud",
+		"nextcloud-calendar",
+		"caldav",
+		"calendar",
+		"ical"
+	],
+	"author": {
+		"name": "IlijazM",
+		"email": "mehmedovic.ilijaz@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/IlijazM/n8n-nodes-nextcloud-calendar.git"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "npm run build && npm run lint",
+		"test": "vitest run --config vitest.unit.config.ts",
+		"test:unit": "vitest run --config vitest.unit.config.ts",
+		"test:integration": "vitest run --config vitest.integration.config.ts"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/NextcloudCalendarApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/NextcloudCalendar/NextcloudCalendar.node.js"
+		]
+	},
+	"dependencies": {
+		"ical.js": "^2.1.0",
+		"tsdav": "^2.1.5"
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^0.35.1",
+		"axios": "^1.7.0",
+		"eslint": "9.29.0",
+		"prettier": "3.6.2",
+		"release-it": "^19.0.4",
+		"typescript": "5.9.2",
+		"vitest": "^2.0.0"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"release-it": {
+		"npm": {
+			"publish": false
+		}
+	}
+}
